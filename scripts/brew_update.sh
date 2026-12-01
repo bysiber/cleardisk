@@ -84,10 +84,9 @@ cask "cleardisk" do
 
   app "$APP_NAME.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/$APP_NAME.app"],
-                   sudo: false
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-cr", "{{appdir}}/$APP_NAME.app"]
   end
 
   zap trash: [
